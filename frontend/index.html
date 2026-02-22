@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Forensics Visualization</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔍 Network Forensics Analytics</h1>
+            <div class="header-stats" id="headerStats">
+                <span>Loading statistics...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="panel">
+                    <h2>Filters</h2>
+                    
+                    <div class="filter-group">
+                        <label for="protocolFilter">Protocol:</label>
+                        <select id="protocolFilter">
+                            <option value="">All Protocols</option>
+                            <option value="TCP">TCP</option>
+                            <option value="UDP">UDP</option>
+                            <option value="HTTP">HTTP</option>
+                            <option value="HTTPS">HTTPS</option>
+                            <option value="DNS">DNS</option>
+                            <option value="SSH">SSH</option>
+                            <option value="FTP">FTP</option>
+                            <option value="SMTP">SMTP</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sourceIpFilter">Source IP:</label>
+                        <input type="text" id="sourceIpFilter" placeholder="e.g., 192.168.1.1">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="destIpFilter">Destination IP:</label>
+                        <input type="text" id="destIpFilter" placeholder="e.g., 10.0.0.1">
+                    </div>
+
+                    <div class="filter-group">
+    <label for="timeRangeStart">Start Time:</label>
+    <input type="datetime-local" id="timeRangeStart">
+</div>
+
+<div class="filter-group">
+    <label for="timeRangeEnd">End Time:</label>
+    <input type="datetime-local" id="timeRangeEnd">
+</div>
+                    <div class="filter-group">
+                        <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                        <button id="clearFilters" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Search</h2>
+                    <div class="filter-group">
+                        <input type="text" id="searchInput" placeholder="Search IP or hostname...">
+                        <button id="searchBtn" class="btn btn-primary">Search</button>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Timeline Controls</h2>
+                    <div class="timeline-controls">
+                        <button id="playBtn" class="btn btn-primary">▶ Play</button>
+                        <button id="pauseBtn" class="btn btn-secondary">⏸ Pause</button>
+                        <button id="resetBtn" class="btn btn-secondary">⏮ Reset</button>
+                    </div>
+                    <div class="timeline-info">
+                        <label>Speed:</label>
+                        <input type="range" id="playbackSpeed" min="1" max="10" value="5">
+                        <span id="speedValue">5x</span>
+                    </div>
+                    <div id="timelineStatus" class="timeline-status">Ready</div>
+                </div>
+
+                <div class="panel">
+                    <h2>Graph Controls</h2>
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" id="showLabels" checked> Show Labels
+                        </label>
+                    </div>
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" id="enableClustering"> Enable Clustering
+                        </label>
+                    </div>
+                    <div class="filter-group">
+                        <label>Link Distance:</label>
+                        <input type="range" id="linkDistance" min="10" max="200" value="50">
+                    </div>
+                    <div class="filter-group">
+                        <button id="resetView" class="btn btn-secondary">Reset View</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Visualization Area -->
+            <main class="visualization-area">
+                <div class="tabs">
+                    <button class="tab active" data-tab="graph">Graph View</button>
+                    <button class="tab" data-tab="timeline">Timeline View</button>
+                </div>
+
+                <div id="graphView" class="view active">
+                    <div id="graphContainer" class="graph-container">
+                        <svg id="graphSvg"></svg>
+                        <div id="graphTooltip" class="tooltip"></div>
+                    </div>
+                </div>
+
+                <div id="timelineView" class="view">
+                    <div id="timelineContainer" class="timeline-container">
+                        <svg id="timelineSvg"></svg>
+                    </div>
+                </div>
+
+                <div id="nodeDetails" class="node-details">
+                    <h3>Node Details</h3>
+                    <div id="nodeDetailsContent">Click on a node to see details</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/filters.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

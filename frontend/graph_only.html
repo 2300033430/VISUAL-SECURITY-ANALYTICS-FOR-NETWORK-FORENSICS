@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Graph Only</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: white; /* Changed to white */
+        }
+        #graphContainer {
+            width: 100vw;
+            height: 100vh;
+        }
+        #graphSvg {
+            width: 100%;
+            height: 100%;
+        }
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: none;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+    <!-- D3.js library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Your graph visualization class (must be in js/graph.js) -->
+    <script src="js/graph.js"></script>
+</head>
+<body>
+    <div id="graphContainer">
+        <svg id="graphSvg"></svg>
+        <div id="graphTooltip" class="tooltip"></div>
+    </div>
+    <!-- Hidden container required by graph.js for node details -->
+    <div id="nodeDetailsContent" style="display: none;"></div>
+
+    <script>
+        // Wait for the page to load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create the graph visualization
+            const graph = new GraphVisualization('graphSvg', 'graphTooltip', 'nodeDetailsContent');
+
+            // Fetch graph data from your backend
+            fetch('http://localhost:5000/api/graph?limit=500')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    graph.updateGraph(data.nodes, data.links);
+                })
+                .catch(error => {
+                    console.error('Failed to load graph:', error);
+                    // Show an error message on the SVG
+                    d3.select('#graphSvg')
+                        .append('text')
+                        .attr('x', '50%')
+                        .attr('y', '50%')
+                        .attr('text-anchor', 'middle')
+                        .attr('fill', '#ff6b6b')  /* Red error message */
+                        .style('font-size', '16px')
+                        .text('❌ Could not connect to backend. Make sure Flask is running on port 5000.');
+                });
+        });
+    </script>
+</body>
+</html>
